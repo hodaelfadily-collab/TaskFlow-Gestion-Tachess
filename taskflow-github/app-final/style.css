@@ -1,0 +1,76 @@
+:root {
+  --ink: #14213d; --coral: #ff6b4a; --mint: #2ec4a0; --sand: #fff4e6;
+  --amber: #f5a623; --paper: #ffffff; --muted: #6b7690;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); background-color: var(--sand);
+  background-image: radial-gradient(rgba(20, 33, 61, .12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  font: 16px/1.5 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+.app { max-width: 640px; margin: 0 auto; padding: 44px 18px 90px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.brand { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.logo {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--mint);
+  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); position: relative; flex: none;
+}
+.logo::after {
+  content: ""; position: absolute; left: 17px; top: 11px; width: 13px; height: 24px;
+  border: solid var(--ink); border-width: 0 5px 5px 0; transform: rotate(40deg);
+}
+h1 { margin: 0; font-size: 2.2rem; line-height: 1; letter-spacing: -.02em; font-family: Georgia, "Times New Roman", serif; }
+.tagline { margin: 4px 0 0; color: var(--muted); }
+
+.card, .task {
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink);
+}
+.add { display: flex; gap: 10px; padding: 10px; }
+.add input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; padding: 8px 10px; color: var(--ink);
+}
+.add input.invalid { background: #ffe9e4; border-radius: 8px; }
+.error { min-height: 1.4em; margin: 8px 4px 0; color: #c2331a; font-weight: 700; }
+
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer; padding: 8px 14px; color: var(--ink);
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink);
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.btn:focus-visible, .check:focus-visible, .edit-input:focus-visible, .add input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.btn-primary { background: var(--coral); }
+.btn-danger { background: #c2331a; color: #fff; }
+.btn-ghost-danger { color: #c2331a; }
+
+.counter { margin: 22px 4px 10px; font-weight: 700; color: var(--muted); min-height: 1.5em; }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.task { display: flex; align-items: center; gap: 12px; padding: 12px 14px; flex-wrap: wrap; }
+.task .title { flex: 1; min-width: 120px; word-break: break-word; }
+.task.done { background: #eefaf6; }
+.task.done .title { text-decoration: line-through; color: var(--muted); }
+
+.check {
+  appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; cursor: pointer;
+  border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); position: relative;
+}
+.check:checked { background: var(--mint); }
+.check:checked::after {
+  content: ""; position: absolute; left: 6px; top: 1px; width: 6px; height: 12px;
+  border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(40deg);
+}
+.badge { font-size: .75rem; font-weight: 800; padding: 3px 9px; border: 2px solid var(--ink); border-radius: 999px; }
+.badge-todo { background: #ffe1b8; }
+.badge-done { background: var(--mint); }
+
+.actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.actions .btn { padding: 4px 10px; font-size: .85rem; }
+.confirm-q { font-weight: 700; font-size: .9rem; }
+.editing { gap: 10px; }
+.edit-input { flex: 1; min-width: 160px; font: inherit; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; }
+.edit-error { width: 100%; color: #c2331a; font-weight: 700; font-size: .9rem; }
+.empty { text-align: center; margin-top: 36px; color: var(--muted); font-style: italic; }
+[hidden] { display: none !important; }
+@media (max-width: 480px) { .add { flex-direction: column; } .brand h1 { font-size: 1.8rem; } }

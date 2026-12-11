@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>TaskFlow</h1>
+        <p class="tagline">Ne rien oublier, une tâche à la fois.</p>
+      </div>
+    </header>
+
+    <form id="task-form" class="card add" autocomplete="off" novalidate>
+      <label for="task-input" class="sr-only">Titre de la tâche</label>
+      <input id="task-input" type="text" maxlength="100" placeholder="Que faut-il faire ?" aria-describedby="form-error">
+      <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+    <p id="form-error" class="error" role="alert"></p>
+
+    <p id="counter" class="counter" aria-live="polite"></p>
+    <ul id="task-list" class="tasks"></ul>
+    <p id="empty-msg" class="empty" hidden>Aucune tâche pour le moment</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

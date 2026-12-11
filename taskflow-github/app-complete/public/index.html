@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>TaskFlow</h1>
+          <p class="tagline">Ne rien oublier, une tâche à la fois.</p>
+        </div>
+      </div>
+      <div id="account" class="account"></div>
+    </header>
+
+    <!-- US-10 : compte utilisateur -->
+    <section id="auth-panel" class="card panel" hidden>
+      <form id="auth-form" autocomplete="on" novalidate>
+        <div class="panel-row">
+          <label class="field">E-mail <input id="auth-email" type="email" autocomplete="username"></label>
+          <label class="field">Mot de passe <input id="auth-password" type="password" autocomplete="current-password"></label>
+        </div>
+        <div class="panel-row">
+          <button type="submit" class="btn btn-primary">Se connecter</button>
+          <button type="button" id="auth-register" class="btn">Créer un compte</button>
+        </div>
+        <p id="auth-error" class="error" role="alert"></p>
+      </form>
+    </section>
+    <p id="server-note" class="hint" hidden>Mode local : lancez <code>node server.js</code> pour activer les comptes, le partage et la synchronisation.</p>
+
+    <!-- US-09 : choix de la liste (la mienne / partagées avec moi) -->
+    <div id="list-bar" class="list-bar" hidden>
+      <label for="list-select" class="sr-only">Liste affichée</label>
+      <select id="list-select"></select>
+    </div>
+    <p id="ro-banner" class="banner" hidden>Cette liste est partagée avec vous en lecture seule.</p>
+
+    <!-- US-01, US-05, US-06, US-08 : ajouter une tâche -->
+    <form id="task-form" class="card add" autocomplete="off" novalidate>
+      <div class="add-row">
+        <label for="task-input" class="sr-only">Titre de la tâche</label>
+        <input id="task-input" type="text" maxlength="100" placeholder="Que faut-il faire ?" aria-describedby="form-error">
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+      </div>
+      <div class="opts">
+        <label>Échéance <input id="due-input" type="date"></label>
+        <label>Catégorie <select id="cat-select"></select></label>
+        <label>Rappel <input id="remind-input" type="datetime-local"></label>
+      </div>
+    </form>
+    <p id="form-error" class="error" role="alert"></p>
+
+    <!-- US-07 : filtres et recherche -->
+    <section class="toolbar" aria-label="Filtres">
+      <input id="search-input" type="search" placeholder="Rechercher…" aria-label="Rechercher une tâche">
+      <select id="status-filter" aria-label="Filtrer par statut">
+        <option value="all">Toutes</option>
+        <option value="todo">À faire</option>
+        <option value="done">Terminées</option>
+      </select>
+      <select id="cat-filter" aria-label="Filtrer par catégorie"></select>
+      <button type="button" id="sort-due" class="btn" aria-pressed="false">Trier par échéance</button>
+    </section>
+
+    <p id="counter" class="counter" aria-live="polite"></p>
+    <ul id="task-list" class="tasks"></ul>
+    <p id="empty-msg" class="empty" hidden>Aucune tâche pour le moment</p>
+
+    <!-- US-06 : catégories -->
+    <details id="cats-panel" class="card panel">
+      <summary>Catégories</summary>
+      <form id="cat-form" class="panel-row" autocomplete="off" novalidate>
+        <input id="cat-name" type="text" maxlength="30" placeholder="Nouvelle catégorie" aria-label="Nom de la catégorie">
+        <input id="cat-color" type="color" value="#2ec4a0" aria-label="Couleur de la catégorie">
+        <button type="submit" class="btn btn-primary">Créer</button>
+      </form>
+      <p id="cat-error" class="error" role="alert"></p>
+      <ul id="cat-list" class="chips"></ul>
+    </details>
+
+    <!-- US-09 : partage -->
+    <details id="share-panel" class="card panel" hidden>
+      <summary>Partager ma liste</summary>
+      <form id="share-form" class="panel-row" autocomplete="off" novalidate>
+        <input id="share-email" type="email" placeholder="E-mail de la personne" aria-label="E-mail de la personne">
+        <select id="share-right" aria-label="Droits">
+          <option value="read">Lecture seule</option>
+          <option value="write">Modification</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Inviter</button>
+      </form>
+      <p id="share-error" class="error" role="alert"></p>
+      <p class="hint">La personne verra votre liste dès qu'elle se connecte avec cette adresse (aucun e-mail n'est envoyé).</p>
+      <ul id="share-list" class="chips"></ul>
+    </details>
+  </main>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
